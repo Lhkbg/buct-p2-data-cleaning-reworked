@@ -1,0 +1,108 @@
+{
+  "case_id": "example-2024-001",
+  "task": "科研数据清洗与处理",
+  "data_dictionary": [
+    {
+      "name": "sample_id",
+      "type": "string",
+      "description": "样本编号（主键）",
+      "key": true
+    },
+    {
+      "name": "site",
+      "type": "string",
+      "description": "采样点位"
+    },
+    {
+      "name": "sampling_date",
+      "type": "date",
+      "description": "采样日期",
+      "date_format": "YYYY-MM-DD"
+    },
+    {
+      "name": "pH",
+      "type": "float",
+      "unit": "pH",
+      "range": [
+        0,
+        14
+      ]
+    },
+    {
+      "name": "moisture_pct",
+      "type": "float",
+      "unit": "%",
+      "range": [
+        0,
+        100
+      ]
+    },
+    {
+      "name": "Cd_mg_kg",
+      "type": "float",
+      "unit": "ug/kg",
+      "target_unit": "mg/kg",
+      "range": [
+        0,
+        1000
+      ],
+      "missing_values": [
+        "-999",
+        "NA"
+      ],
+      "not_detected": [
+        "ND"
+      ]
+    },
+    {
+      "name": "Pb_mg_kg",
+      "type": "float",
+      "unit": "mg/kg",
+      "range": [
+        0,
+        10000
+      ]
+    },
+    {
+      "name": "NO3_mg_L",
+      "type": "float",
+      "unit": "mg/L",
+      "range": [
+        0,
+        500
+      ]
+    },
+    {
+      "name": "note",
+      "type": "string"
+    }
+  ],
+  "units": {
+    "Cd_mg_kg": {
+      "target": "mg/kg",
+      "factor": 0.001
+    }
+  },
+  "key_columns": [
+    "sample_id"
+  ],
+  "keep_policy": "most_complete",
+  "workorder": [
+    "修复编码与乱码，跳过表头前说明行、表尾脚注与重复表头",
+    "缺失值保持为空并标记；ND 与低于检出限保留原义，不做插补",
+    "按 sample_id 主键去重，保留最完整的记录并记录重复组",
+    "将 Cd_mg_kg 由 µg/kg 换算为 mg/kg",
+    "超出字典范围的数值仅标记不删除"
+  ],
+  "output_contract": [
+    "case_id",
+    "status",
+    "summary",
+    "cleaned_tables",
+    "quality_report",
+    "cleaning_log",
+    "rules_applied",
+    "anomalies",
+    "uncertainty"
+  ]
+}
